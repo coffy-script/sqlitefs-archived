@@ -86,7 +86,7 @@ fn update_time(inode: u32, sql: &str, time: DateTime<Utc>, tx: &Connection) -> R
     Ok(())
 }
 
-fn update_atime(inode: u32, time: DateTime<Utc>, tx: &Connection) -> Result<()> {
+fn update_atime(inode: u32, _time: DateTime<Utc>, tx: &Connection) -> Result<()> {
     let sql = "UPDATE sqlitefs_metadata SET atime=datetime($1), atime_nsec=$2 WHERE id=$3";
     // update_time(inode, sql, time, tx)
     let mut stmt = tx.prepare(sql)?;
