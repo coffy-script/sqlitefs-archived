@@ -2,7 +2,6 @@
 
 # 🛑 ARCHIVED
 
-[!NOTE]
 Go to https://github.com/loveencounterflow/sqlitefs for a newer version or to
 https://github.com/narumatt/sqlitefs for the original code
 
