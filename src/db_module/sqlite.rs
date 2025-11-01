@@ -88,7 +88,11 @@ fn update_time(inode: u32, sql: &str, time: DateTime<Utc>, tx: &Connection) -> R
 
 fn update_atime(inode: u32, time: DateTime<Utc>, tx: &Connection) -> Result<()> {
     let sql = "UPDATE sqlitefs_metadata SET atime=datetime($1), atime_nsec=$2 WHERE id=$3";
-    update_time(inode, sql, time, tx)
+    // update_time(inode, sql, time, tx)
+    let mut stmt = tx.prepare(sql)?;
+    let params = params![&"1970-01-01 00:00:00".to_string(), 0, inode];
+    stmt.execute(params)?;
+    Ok(())
 }
 
 fn update_mtime(inode: u32, time: DateTime<Utc>, tx: &Connection) -> Result<()> {
